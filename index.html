@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Direct Promotion - Zambia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;font-family:Arial;color:#222}
+.wrap{max-width:540px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(180deg,#7c00ff,#2a0066);color:#fff;padding:24px;border-radius:16px;text-align:center}
+.hero h1{margin:8px 0;font-size:27px}
+.card{background:#fff;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+label{font-weight:700;font-size:14px;display:block;margin-top:4px}input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
+.green{background:#25D366;color:#fff;border:none;padding:16px;width:100%;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
+.white{background:#eee;border:none;padding:12px;width:100%;border-radius:10px;font-weight:900;margin-top:8px}
+.pkg{background:#f7f7f7;padding:14px;border-radius:12px;margin:8px 0;cursor:pointer;border:2px solid transparent;display:flex;justify-content:space-between;align-items:center}
+.pkg.active{border-color:#7c00ff;background:#f0e6ff}
+.badge{background:#ffd700;color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.small{font-size:12px;color:#666;text-align:center;line-height:1.6}
+</style></head><body><div class="wrap">
+
+<div id="mainScreen">
+<div class="hero">
+<span class="badge">GIFT DIRECT PROMOTION - ZAMBIA</span>
+<h1>🎁 Gift Direct Promotion</h1>
+<p>Fill the form, choose your promotion, send directly to WhatsApp.</p>
+<p style="font-size:13px">✅ 18+ Only &nbsp; • &nbsp; ✅ Zambia Only</p>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px">🎁 Choose Your Promotion</h3>
+<div id="pkgs"></div>
+<p id="selectedInfo" style="text-align:center;color:#7c00ff;font-weight:900"></p>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 12px">1. Your Details</h3>
+
+<label>Full Name *</label>
+<input id="name" placeholder="e.g. John Banda">
+
+<label>Phone Number (WhatsApp) *</label>
+<input id="phone" placeholder="e.g. 0977123456">
+
+<label>Age *</label>
+<input id="age" type="number" placeholder="e.g. 28">
+
+<label>NRC Number *</label>
+<input id="nrc" placeholder="e.g. 123456/10/1">
+
+<label>Employment *</label>
+<select id="employment">
+<option value="">-- Select Employment --</option>
+<option>Employed</option>
+<option>Self-Employed</option>
+<option>Business Owner</option>
+<option>Farmer</option>
+<option>Civil Servant</option>
+<option>Student</option>
+<option>Unemployed</option>
+<option>Other</option>
+</select>
+
+<label>Province *</label>
+<select id="province">
+<option value="">-- Select Province --</option>
+<option>Central</option>
+<option>Copperbelt</option>
+<option>Eastern</option>
+<option>Luapula</option>
+<option>Lusaka</option>
+<option>Muchinga</option>
+<option>Northern</option>
+<option>North-Western</option>
+<option>Southern</option>
+<option>Western</option>
+</select>
+
+<label>Purpose For The Promotion *</label>
+<select id="purpose">
+<option value="">-- Select Purpose --</option>
+<option>Farming</option>
+<option>Business</option>
+<option>Bills</option>
+<option>Fees</option>
+<option>Build</option>
+</select>
+
+<button class="green" onclick="submitForm()">Send Details To WhatsApp →</button>
+<p id="msg" style="text-align:center;color:#d00;font-weight:700"></p>
+<p class="small">By submitting, you agree to be contacted on WhatsApp for verification. We will NEVER ask for your mobile money PIN or bank PIN.</p>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 8px">How It Works</h3>
+<p style="line-height:1.7;font-size:14px">1. Choose promotion<br>2. Fill all details<br>3. Click Send — WhatsApp will open with all your details already written<br>4. Just press SEND in WhatsApp</p>
+</div>
+<p class="small">Gift Direct Promotion is an independent promotion. Not affiliated with GiveDirectly. Terms apply. 18+ only.<br><br><span onclick="showAdmin()" style="color:#ccc;cursor:pointer">Admin</span></p>
+</div>
+
+<div id="adminScreen" style="display:none">
+<h2>🔐 Admin - Gift Direct</h2>
+<div class="card">
+<h3>WhatsApp Number</h3>
+<p style="font-size:14px;line-height:1.6">Current WhatsApp: <b id="currentWa" style="color:#0b7a43"></b><br><br>To change for <b>ALL users</b>:<br>1. GitHub > index.html > Edit<br>2. Find <b>WHATSAPP_NUMBER</b> at the top of &lt;script&gt;<br>3. Change number > Commit > Vercel Redeploy</p>
+<label>Test New Number (this browser only)</label>
+<input id="adminWhatsapp" placeholder="26097...">
+<button class="green" onclick="saveAdminWhatsapp()">SAVE (This Browser) ✅</button>
+<p id="adminMsg" style="text-align:center;color:green;font-weight:700"></p>
+</div>
+<button class="white" onclick="hideAdmin()">← Back</button>
+</div>
+
+</div>
+<script>
+// >>> BADILISHA NAMBA HAPA TU - KWA WATEJA WOTE <<<
+// Weka bila + , mfano Zambia 260977123456
+const WHATSAPP_NUMBER = "260977123456";
+
+let chosenPkg = null;
+let pkgs = [
+  {name:'Bronze', reg:499, gift:15000},
+  {name:'Silver', reg:999, gift:35000},
+  {name:'Gold', reg:1499, gift:75000},
+  {name:'Platinum', reg:2499, gift:180000},
+  {name:'Diamond', reg:3699, gift:450000},
+];
+
+function renderPkgs(){
+  document.getElementById('pkgs').innerHTML = pkgs.map((p,i)=>`
+    <div class="pkg" id="pkg${i}" onclick="selectPkg(${i})">
+      <span><b>${p.name}</b><br><small>Registration: K ${p.reg}</small></span>
+      <b style="color:#7c00ff">Gift: K ${p.gift.toLocaleString()}</b>
+    </div>`).join('');
+  selectPkg(0);
+}
+function selectPkg(i){
+  chosenPkg = pkgs[i];
+  document.querySelectorAll('.pkg').forEach(e=>e.classList.remove('active'));
+  document.getElementById('pkg'+i).classList.add('active');
+  document.getElementById('selectedInfo').innerText = `Selected: ${chosenPkg.name} - Registration K ${chosenPkg.reg} - Gift K ${chosenPkg.gift.toLocaleString()}`;
+}
+
+function getWhatsapp(){
+  let saved = localStorage.getItem('gift_direct_wa');
+  return saved || WHATSAPP_NUMBER;
+}
+
+function submitForm(){
+  let name=document.getElementById('name').value.trim();
+  let phone=document.getElementById('phone').value.trim();
+  let age=document.getElementById('age').value.trim();
+  let nrc=document.getElementById('nrc').value.trim();
+  let employment=document.getElementById('employment').value;
+  let province=document.getElementById('province').value;
+  let purpose=document.getElementById('purpose').value;
+
+  if(!name || !phone || !age || !nrc || !employment || !province || !purpose){
+    document.getElementById('msg').innerText = "Tafadhali jaza sehemu ZOTE";
+    return;
+  }
+  if(parseInt(age) < 18){
+    document.getElementById('msg').innerText = "Lazima uwe 18+";
+    return;
+  }
+
+  let text = `Hello Gift Direct Promotion,%0A%0A` +
+  `I want to apply for promotion:%0A%0A` +
+  `Name: ${encodeURIComponent(name)}%0A` +
+  `Phone: ${encodeURIComponent(phone)}%0A` +
+  `Age: ${encodeURIComponent(age)}%0A` +
+  `NRC: ${encodeURIComponent(nrc)}%0A` +
+  `Employment: ${encodeURIComponent(employment)}%0A` +
+  `Province: ${encodeURIComponent(province)}%0A` +
+  `Purpose: ${encodeURIComponent(purpose)}%0A` +
+  `Promotion: ${encodeURIComponent(chosenPkg.name)}%0A` +
+  `Registration: K ${chosenPkg.reg}%0A` +
+  `Gift Amount: K ${chosenPkg.gift.toLocaleString()}%0A%0A` +
+  `Please send me further details.`;
+
+  window.open(`https://wa.me/${getWhatsapp()}?text=${text}`, '_blank');
+}
+
+function showAdmin(){
+  let pin = prompt("Weka PIN ya Admin:");
+  if(pin !== "Cyrus507"){ alert("PIN sio sahihi"); return; }
+  document.getElementById('mainScreen').style.display='none';
+  document.getElementById('adminScreen').style.display='block';
+  document.getElementById('currentWa').innerText = "+" + getWhatsapp();
+  document.getElementById('adminWhatsapp').value = getWhatsapp();
+}
+function hideAdmin(){
+  document.getElementById('adminScreen').style.display='none';
+  document.getElementById('mainScreen').style.display='block';
+}
+function saveAdminWhatsapp(){
+  let v = document.getElementById('adminWhatsapp').value.replace('+','').replace(/\s/g,'').trim();
+  if(v.length < 10){ alert("Weka namba sahihi"); return; }
+  localStorage.setItem('gift_direct_wa', v);
+  document.getElementById('adminMsg').innerText = "✅ Imehifadhiwa kwenye hii browser. Kwa wateja WOTE, badilisha kwenye GitHub WHATSAPP_NUMBER na Redeploy.";
+  document.getElementById('currentWa').innerText = "+" + v;
+}
+renderPkgs();
+</script></body></html>
